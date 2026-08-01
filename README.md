@@ -37,6 +37,17 @@ GAIA is built to demonstrate the following observable properties:
 - Bounded autonomy.
 - Redacted public proof of operation.
 
+### The Sovereign Loop
+GAIA operates as a 4-step closed governance loop. All evidence in this package proves each step is live:
+
+1. **Observe** — `GET /global_state` returns 12 system metrics including equity, innovation, compliance, and resource indices
+2. **Anchor** — `GET /system/state_hash` creates an immutable, timestamped proof of state: `2026-06-01T01:02:13.424654`
+3. **Act** — `POST /messages/send` routes bounded commands between role-based agents. Example: `Architect -> innovate`
+4. **Verify** — Command response includes `messageId` and `status: success`. New stateHash confirms mutation.
+
+This loop enforces transparency, traceability, and controlled state mutation without exposing private orchestration.
+
+
 ## Public API surface
 
 The main public governance endpoints are:
