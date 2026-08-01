@@ -61,6 +61,17 @@ This public release is supported by the following screenshots:
 
 These show the live state, integrity anchoring, bounded messaging, and active agent surface without exposing private internals.
 
+### Live Proof — June 2026
+All screenshots below are from a live k8 deployment as of 2026-06-01
+
+| Artifact | What it Proves |
+| --- | --- |
+| `sov_01_global_state.png` | 12 live system metrics including equity, innovation, infra_health |
+| `sov_02_state_hash.png` | Tamper-proof state anchoring with timestamp `2026-06-01T01:02:13.424654` |
+| `sov_03_message_send_request.png` | Role-based command: `Architect -> innovate` |
+| `sov_04_message_send_response.png` | Confirmed execution with `messageId` |
+| `sov_07_agents_list_redacted.png` | 7+ active SwarmAgents operating in parallel |
+
 ## Optional utilities
 
 Any market-like endpoints in this repository are optional utilities or simulation surfaces unless explicitly connected to real execution. They are not the core mission of GAIA and should not be treated as authoritative for governance integrity.
