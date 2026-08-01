@@ -83,6 +83,22 @@ All screenshots below are from a live k8 deployment as of 2026-06-01
 | `sov_04_message_send_response.png` | Confirmed execution with `messageId` |
 | `sov_07_agents_list_redacted.png` | 7+ active SwarmAgents operating in parallel |
 
+### Who GAIA is for
+GAIA is built for systems that require verifiable, autonomous governance at scale:
+- **DAOs & Protocols** — On-chain or off-chain coordination with auditable state
+- **Cities & NGOs** — Real-time tracking of SDG metrics: equity, water, energy, education
+- **Impact Funds & ESG** — Proof-of-impact with tamper-proof state hashes
+- **Research & Governance Labs** — Bounded multi-agent experimentation with full traceability
+
+### What GAIA is NOT
+To avoid confusion, GAIA is intentionally not:
+- **A crypto token or blockchain** — GAIA is governance infrastructure. No token.
+- **A ChatGPT wrapper or chatbot** — Agents are autonomous archetypes, not LLMs.
+- **A dashboard-only tool** — The API is the product. Dashboards are optional.
+- **Open source** — The observable evidence layer is public. Core orchestration, agents, and algorithms are private and available under NDA.
+
+GAIA proves behavior in public. It protects the engine in private.
+
 ## Optional utilities
 
 Any market-like endpoints in this repository are optional utilities or simulation surfaces unless explicitly connected to real execution. They are not the core mission of GAIA and should not be treated as authoritative for governance integrity.
