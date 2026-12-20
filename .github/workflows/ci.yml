@@ -83,9 +83,12 @@ jobs:
       - name: Validate checksums file
         run: |
           python - <<'PY'
+          import hashlib
+          import re
           from pathlib import Path
           lines = Path('metadata/CHECKSUMS.txt').read_text().splitlines()
-          entries = [ln for ln in lines if ln.startswith('SHA256  ')]
+          # Standard sha256sum format: '<64-hex-hash>  <filename>'
+          entries = [ln for ln in lines if re.match(r'^[0-9a-f]{64}  \S', ln)]
           required = [
               'README.md',
               'LICENSE',
@@ -103,15 +106,22 @@ jobs:
               'evidence/screenshots/sov_04_message_send_response.png',
               'evidence/screenshots/sov_07_agents_list_redacted.png',
           ]
-          found = []
+          found = {}
           for e in entries:
-              parts = e.split()
-              if len(parts) >= 3:
-                  found.append(parts[1])
+              digest, rel = e.split(None, 1)
+              found[rel.strip()] = digest
           missing = sorted(set(required) - set(found))
           if missing:
               raise SystemExit(f'Checksums missing files: {missing}')
-          print('Checksums list validated.')
+          extra = sorted(set(found) - set(required))
+          if extra:
+              raise SystemExit(f'Checksums contains unexpected files: {extra}')
+          for rel in required:
+              actual = hashlib.sha256(Path(rel).read_bytes()).hexdigest()
+              if actual != found[rel]:
+                  raise SystemExit(f'Checksum mismatch for {rel}: listed {found[rel]}, actual {actual}')
+              print(f'{rel}: OK')
+          print(f'Checksums validated: all {len(required)} required files present, hashes verified.')
           PY
 
       - name: Detect public-scope leakage
@@ -168,12 +178,12 @@ jobs:
                   for chunk in iter(lambda: f.read(8192), b''):
                       h.update(chunk)
               return h.hexdigest()
-          out = ['# CHECKSUMS', '', 'SHA256 hashes for public files in the GAIA public evidence package.', '']
+          out = ['# CHECKSUMS', '# SHA-256 hashes for public files in the GAIA public evidence package.', '# Verify from the repository root: sha256sum -c metadata/CHECKSUMS.txt', '# This file does not list itself.', '']
           for rel in public_files:
               p = Path(rel)
               if not p.exists():
                   raise SystemExit(f'Missing file during hash generation: {rel}')
-              out.append(f'SHA256  {rel}  {sha256(p)}')
+              out.append(f'{sha256(p)}  {rel}')
           Path('metadata/CHECKSUMS.txt').write_text('\n'.join(out) + '\n')
           print('metadata/CHECKSUMS.txt regenerated.')
           PY
